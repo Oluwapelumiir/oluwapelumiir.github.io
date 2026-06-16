@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oluwapelumi Irinoye — Brand Strategist & Storyteller</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #f8f6f2;
+      --accent: #c8a96e;
+      --mid: #5a5a5a;
+      --light: #e8e4de;
+      --section-gap: 100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(248,246,242,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--light);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 80px;
+      gap: 60px;
+    }
+    .hero-text { }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(56px, 7vw, 96px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .role-tag {
+      border: 1px solid var(--black);
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 40px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .hero-cta:hover { background: var(--accent); color: var(--black); }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .hero-img-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3/4;
+      background: var(--light);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--accent);
+      z-index: -1;
+    }
+    .hero-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+    }
+    .hero-stat {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      background: var(--black);
+      color: var(--white);
+      padding: 20px 28px;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--light);
+      margin: 0 60px;
+    }
+
+    /* SECTION BASE */
+    section { padding: var(--section-gap) 60px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+
+    /* ABOUT */
+    .about { background: var(--black); color: var(--white); }
+    .about .section-label { color: var(--accent); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-body p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(248,246,242,0.75);
+      margin-bottom: 20px;
+    }
+    .about-body em {
+      color: var(--white);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      align-self: center;
+    }
+    .about-stat-card {
+      background: rgba(255,255,255,0.05);
+      padding: 32px 28px;
+      border-top: 2px solid var(--accent);
+    }
+    .about-stat-card:hover { background: rgba(200,169,110,0.1); }
+    .stat-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: 13px;
+      color: rgba(248,246,242,0.6);
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    /* WORK / PROJECTS */
+    .work { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .project-card {
+      position: relative;
+      background: var(--light);
+      padding: 48px 40px;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .project-card:hover { background: var(--black); color: var(--white); }
+    .project-card:hover .proj-client,
+    .project-card:hover .proj-desc { color: rgba(248,246,242,0.65); }
+    .project-card:hover .proj-type { color: var(--accent); border-color: var(--accent); }
+    .proj-year {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .proj-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .proj-client {
+      font-size: 13px;
+      color: var(--mid);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .proj-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--mid);
+      margin-bottom: 24px;
+    }
+    .proj-type {
+      display: inline-block;
+      border: 1px solid var(--black);
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* SOCIAL MEDIA */
+    .social-section { background: var(--light); }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .social-copy p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 40px;
+    }
+    .metric {
+      background: var(--white);
+      padding: 24px 20px;
+      border-left: 3px solid var(--accent);
+    }
+    .metric-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--mid);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* SKILLS */
+    .skills-section { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .skill-group {
+      background: var(--light);
+      padding: 40px 36px;
+    }
+    .skill-group-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+    .skill-item {
+      margin-bottom: 20px;
+    }
+    .skill-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .skill-bar {
+      height: 2px;
+      background: var(--light);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .skill-fill {
+      height: 100%;
+      background: var(--black);
+      transition: width 1.2s ease;
+    }
+
+    /* CLIENTS */
+    .clients-section { background: var(--black); color: var(--white); }
+    .clients-section .section-title { color: var(--white); }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .client-card {
+      background: rgba(255,255,255,0.04);
+      padding: 36px 28px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .client-card:hover {
+      border-top-color: var(--accent);
+      background: rgba(200,169,110,0.08);
+    }
+    .client-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .client-type {
+      font-size: 12px;
+      color: rgba(248,246,242,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--white); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .testi-card {
+      border: 1px solid var(--light);
+      padding: 40px;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      color: var(--accent);
+      line-height: 0.7;
+      position: absolute;
+      top: 32px; left: 32px;
+      opacity: 0.4;
+    }
+    .testi-quote {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 28px;
+      padding-top: 40px;
+    }
+    .testi-author {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .testi-role {
+      font-size: 12px;
+      color: var(--mid);
+      margin-top: 4px;
+    }
+
+    /* CONTACT */
+    .contact { background: var(--accent); color: var(--black); }
+    .contact .section-label { color: rgba(13,13,13,0.5); }
+    .contact .section-title { color: var(--black); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .contact-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.7;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--black);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-note {
+      font-size: 15px;
+      line-height: 1.8;
+      opacity: 0.75;
+    }
+    .contact-cta {
+      display: inline-block;
+      background: var(--black);
+      color: var(--accent);
+      padding: 18px 48px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .contact-cta:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: rgba(248,246,242,0.4);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    footer span { color: var(--accent); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero, .about-grid, .social-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        gap: 40px;
+      }
+      section { padding: 60px 24px; }
+      .divider { margin: 0 24px; }
+      .projects-grid, .skills-grid, .clients-grid, .testi-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stat { bottom: -10px; left: 10px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* SCROLL FADE */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Oluwapelumi Irinoye</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text fade-in">
+      <p class="hero-eyebrow">Lagos, Nigeria — Available for projects</p>
+      <h1 class="hero-name">Oluwapelumi<br><span>Irinoye</span></h1>
+      <div class="hero-roles">
+        <span class="role-tag">Brand Strategist</span>
+        <span class="role-tag">Brand Storyteller</span>
+        <span class="role-tag">Digital Marketer</span>
+        <span class="role-tag">Creative Director</span>
+        <span class="role-tag">Content Producer</span>
+        <span class="role-tag">Community Manager</span>
+      </div>
+      <a href="#contact" class="hero-cta">Let's Work Together</a>
+    </div>
+    <div class="hero-image fade-in">
+      <div class="hero-img-frame">
+        <!-- Replace src with actual photo path when deploying -->
+        <img src="https://placehold.co/420x560/e8e4de/5a5a5a?text=Oluwapelumi+Irinoye" alt="Oluwapelumi Irinoye" />
+        <div class="hero-stat">
+          <div class="hero-stat-num">300+</div>
+          <div class="hero-stat-label">Brands Built</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p class="section-label">About Me</p>
+    <div class="about-grid">
+      <div class="about-body fade-in">
+        <h2 class="section-title" style="color:#f8f6f2;">The gap between a<br><em>great idea</em> and a<br><em>compelling story</em><br>became my entry point.</h2>
+        <p>In 2022, I noticed that brands and businesses with genuinely exciting products were being overlooked — not because their offer was weak, but because they couldn't communicate it in a way that made people stop, pay attention, and feel something.</p>
+        <p>Over the years, I've worked across marketing and advertising agencies, culture companies, tech companies, and personal brands, giving me the privilege of building and growing over 300 brands across different industries.</p>
+        <p>When I'm not building brands, I'm exploring other forms of storytelling — film, music, and poetry. At my core, I think of myself as an <strong style="color:#f8f6f2;">idea machine</strong>.</p>
+      </div>
+      <div class="about-stats fade-in">
+        <div class="about-stat-card">
+          <div class="stat-big">300+</div>
+          <div class="stat-desc">Brands built & grown</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="stat-big">4+</div>
+          <div class="stat-desc">Years across industries</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="stat-big">600+</div>
+          <div class="stat-desc">YouTube subs in 3 months</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="stat-big">200+</div>
+          <div class="stat-desc">Community members grown</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Ad Campaigns &<br>Film Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="proj-year">2023</div>
+        <div class="proj-title">Ikhova Foods</div>
+        <div class="proj-client">Via Zoe Makes Videos Agency</div>
+        <p class="proj-desc">Delivered a television and social media advertisement that helped the brand reach a wider audience through relatable, culturally intelligent and creative storytelling.</p>
+        <span class="proj-type">TV & Social Ad</span>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="proj-year">2024</div>
+        <div class="proj-title">Borderpal</div>
+        <div class="proj-client">Brand Documentary — Via Zoe Makes Videos Agency</div>
+        <p class="proj-desc">Translated a technical cross-border payment product into a clear, accessible, and compelling visual story that helped the public understand different ways to engage the brand.</p>
+        <span class="proj-type">Brand Documentary</span>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="proj-year">2025</div>
+        <div class="proj-title">GodKulture</div>
+        <div class="proj-client">Project Redemption Campaign Launch</div>
+        <p class="proj-desc">Developed and executed a serial multi-format content campaign to activate the community's theme for 2026 — including a teaser video that built anticipation and generated awareness.</p>
+        <span class="proj-type">Content Campaign</span>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="proj-year">2026</div>
+        <div class="proj-title">Ebun</div>
+        <div class="proj-client">Short Film & Social Campaign — Via Calidad Studios</div>
+        <p class="proj-desc">Wrote and directed an original short film exploring surrogacy, women's exploitation, and systemic poverty — used to sensitize the public and start important conversations.</p>
+        <span class="proj-type">Film Direction</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOCIAL MEDIA -->
+  <section class="social-section" id="social">
+    <div class="social-grid">
+      <div class="social-copy fade-in">
+        <p class="section-label">Social Media & Community</p>
+        <h2 class="section-title" style="font-size:clamp(28px,4vw,44px);">Organic growth<br>that converts.</h2>
+        <p><strong>Elevatech (EdTech Community, London)</strong> — I managed this page with a focus on growing the community and driving ticket sales for their upcoming summit. My work included a culture-specific content calendar, consistent posting, and intentional community engagement.</p>
+        <p>Results were entirely organic and visible from the first month.</p>
+        <p><strong>Elevouth</strong> — Grew and managed a community for early-career professionals to over 200 members. I oversaw everything from growth to day-to-day engagement, including community moderation, talent placement, partnership scouting, and event planning.</p>
+        <p>I also helped Elevouth secure partnerships with DAR Blockchain and the Lagos Development Institute.</p>
+      </div>
+      <div class="fade-in">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-num">23.5K</div>
+            <div class="metric-label">Profile views (30 days)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">150</div>
+            <div class="metric-label">Profile visits</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">30</div>
+            <div class="metric-label">New followers (organic)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">200+</div>
+            <div class="metric-label">Community members</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">600+</div>
+            <div class="metric-label">YouTube subs in 3 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">50%</div>
+            <div class="metric-label">Podcast retention rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PERSONAL BRAND -->
+  <section style="background: var(--white); padding: var(--section-gap) 60px;" id="brand">
+    <p class="section-label">Personal Brand Management</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+      <div class="fade-in">
+        <h2 class="section-title">Positioning leaders<br>as the obvious voice.</h2>
+        <p style="font-size:15px; line-height:1.8; color:var(--mid);">I managed the personal brand and social media presence of a UK-based marketing professional, maintaining a consistent and strategic online presence using high-value content that attracted speaking opportunities and positioned her as a credible voice in her industry.</p>
+      </div>
+      <div class="fade-in" style="background:var(--black); color:var(--white); padding:48px 40px;">
+        <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:8px;">Susan Ikegwu</div>
+        <div style="font-size:13px; color:var(--accent); margin-bottom:24px; letter-spacing:0.04em;">Marketing Leader & Product Marketer, Google (UK)</div>
+        <p style="font-size:14px; line-height:1.7; color:rgba(248,246,242,0.65);">High-value content strategy that built credibility, attracted speaking opportunities, and established a consistent and authoritative voice online.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">What I bring<br>to every project.</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Marketing Skills</div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Brand Strategy</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Digital / Growth Marketing</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Community Development</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Creative Skills</div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Script & Screenwriting</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Creative & Film Direction</span><span>87%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Video Production & Graphic Design</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Personal Skills</div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Creativity & Innovation</span><span>97%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Communication</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Proactivity & Collaboration</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CLIENTS -->
+  <section class="clients-section" id="clients">
+    <p class="section-label">Trusted By</p>
+    <h2 class="section-title">Brands that said yes.</h2>
+    <div class="clients-grid">
+      <div class="client-card fade-in">
+        <div class="client-name">Olusegun Obasanjo Presidential Library</div>
+        <div class="client-type">Presidential Archive & Institution</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">Fadaka</div>
+        <div class="client-type">Culture & Creative Company</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">FHR Spice Mix</div>
+        <div class="client-type">MSG Spice & Herbs</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">Sipp Africa</div>
+        <div class="client-type">Cocktail, Mocktail & Events</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">Elevatech</div>
+        <div class="client-type">EdTech Community, London</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">Elevouth</div>
+        <div class="client-type">Early-Career Professional Community</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">GodKulture</div>
+        <div class="client-type">Christian Community Platform</div>
+      </div>
+      <div class="client-card fade-in">
+        <div class="client-name">Grace Found Me</div>
+        <div class="client-type">Faith-Based Podcast</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="background:rgba(255,255,255,0.06); margin:0;"></div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">Heard from the team.</h2>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <p class="testi-quote">Working with Pelumi is a game-changer. She is creative, full of amazing ideas, and has the tenacity to lead effectively. I worked closely with her when we were preparing for TedxDugbe 2024; she was the Media team lead, and we were able to work effectively, surpassing the stakeholders' expectations under her leadership. Having Pelumi on your team is always a blessing.</p>
+        <div class="testi-author">Toluwani Ogundele</div>
+        <div class="testi-role">Startup Ecosystem Builder | Founder, Elevouth | Venture Scout, LvlUp Ventures</div>
+      </div>
+      <div class="testi-card fade-in">
+        <p class="testi-quote">Oluwapelumi Irinoye is one of the most creative people I know. She has great ideas and executes them excellently! Pelumi collaborates gracefully and is a fantastic communicator. Her passion and energy distinguishes her. She's the perfect person to help communicate your brand message to potential clients.</p>
+        <div class="testi-author">Aanuoluwapo Adekola</div>
+        <div class="testi-role">Pharmacist | Content Writer | Freelance Mental Health Writer</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-label">Get In Touch</p>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <h2 class="section-title" style="margin-bottom:16px;">Let's work<br>together.</h2>
+        <p class="contact-tagline">Have a brand story that needs telling?</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <span>+234 701 777 3723</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <span>irinoyeoluwapelumi19@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <span>Nigeria</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right fade-in">
+        <p class="contact-note">Whether you need a complete brand strategy, a compelling content campaign, social media management, or creative direction — I bring both the ideas and the execution to make your brand the obvious choice in your market.</p>
+        <p class="contact-note" style="margin-top:0;">I've built and grown over 300 brands across industries. Yours could be next.</p>
+        <a href="mailto:irinoyeoluwapelumi19@gmail.com" class="contact-cta">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 <span>Oluwapelumi Irinoye</span>. All rights reserved.</div>
+    <div>Brand Strategist · Storyteller · Creative Director</div>
+  </footer>
+
+  <script>
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth active nav
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? '#0d0d0d' : '';
+      });
+    });
+  </script>
+</body>
+</html>
